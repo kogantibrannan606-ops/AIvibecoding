@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      # @hatch/space-sdk 在平台内是 file:/opt/... 本机路径，GitHub 上不存在。
+      # CI 用 ci/space-sdk-stub 顶替（仅够 typecheck/check/test 的表面），
+      # 部署构建仍走平台真实 SDK；stub 与真实 SDK 表面漂移时 CI 会先红。
+      - name: Swap platform SDK for CI stub
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open("package.json"))
+          d["dependencies"]["@hatch/space-sdk"] = "file:./ci/space-sdk-stub"
+          json.dump(d, open("package.json", "w"), indent=2)
+          PY
+          rm -f bun.lock
+      - run: bun install
+      - name: Content gate
+        run: bun run check
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Regression tests
+        run: bun run test
