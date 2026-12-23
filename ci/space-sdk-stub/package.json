@@ -1,0 +1,32 @@
+{
+  "name": "@hatch/space-sdk",
+  "version": "0.0.0-ci-stub",
+  "private": true,
+  "type": "module",
+  "description": "CI-only stub: the real SDK is a platform-local file: dependency unavailable on GitHub. Provides just enough surface for typecheck/check/test; never used for deployment builds.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./client": {
+      "types": "./client.d.ts",
+      "default": "./client.js"
+    },
+    "./fields": {
+      "types": "./fields.d.ts",
+      "default": "./fields.js"
+    },
+    "./build": {
+      "types": "./build.d.ts",
+      "default": "./build.js"
+    }
+  },
+  "dependencies": {
+    "zod": "4.4.3",
+    "drizzle-orm": "0.45.2",
+    "@tanstack/react-query": "5.100.10",
+    "react": "19.2.5",
+    "@types/react": "19.2.14"
+  }
+}

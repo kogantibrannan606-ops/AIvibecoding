@@ -1,0 +1,866 @@
+{
+ "q0-1": {
+  "correctIndex": 0,
+  "stageNo": 0,
+  "optionCount": 4,
+  "explanation": "EADDRINUSE 明确指出该端口已被本地其他进程绑定，需要关闭旧进程或更换端口；权限、类型、DNS 问题会报完全不同的错误。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q0-2": {
+  "correctIndex": 1,
+  "stageNo": 0,
+  "optionCount": 4,
+  "explanation": "async/await 在等待异步 I/O（网络、磁盘、数据库）时让出 CPU 执行权，不卡死主线程事件循环；它不改变接口本身的耗时，也不吞异常。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q0-3": {
+  "correctIndex": 2,
+  "stageNo": 0,
+  "optionCount": 4,
+  "explanation": "127.0.0.1（localhost）仅响应本机回环请求；容器或云服务器上绑定 0.0.0.0 才能接收宿主机与外网代理的流量。HTTPS 与端口随机都与 Host 无关。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q1-1": {
+  "correctIndex": 2,
+  "stageNo": 1,
+  "optionCount": 4,
+  "explanation": "429 Too Many Requests 是标准的频控与配额限流状态码；参数错误是 400，凭证问题是 401/403，服务端崩溃是 5xx。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q1-2": {
+  "correctIndex": 3,
+  "stageNo": 1,
+  "optionCount": 4,
+  "explanation": "CORS 是浏览器的同源保护机制，后端需返回合规的 Access-Control-Allow-Origin 响应头，浏览器才允许前端读取跨域响应；前端自己加头无效。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q1-3": {
+  "correctIndex": 1,
+  "stageNo": 1,
+  "optionCount": 4,
+  "explanation": "LocalStorage 单域名约 5MB 且同步阻塞，容易 QuotaExceededError；IndexedDB 容量大得多且异步非阻塞，更适合长对话历史。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q2-1": {
+  "correctIndex": 0,
+  "stageNo": 2,
+  "optionCount": 4,
+  "explanation": "AbortController 是 Web 标准 API，调用 abort() 给 fetch 发信号立即关闭 HTTP 连接，停止生成与继续计费；只停界面不停请求仍在烧额度。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q2-2": {
+  "correctIndex": 2,
+  "stageNo": 2,
+  "optionCount": 4,
+  "explanation": "Record<number, string> 是 TypeScript 内置工具类型，专门约束键值对结构；Array/string[] 是数组，any 会放弃类型检查。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q2-3": {
+  "correctIndex": 1,
+  "stageNo": 2,
+  "optionCount": 4,
+  "explanation": "Vite 出于安全隔离，默认只有 VITE_ 前缀变量才注入 import.meta.env；服务端 API 密钥不带前缀就不会暴露给前端。REACT_APP_ 是 CRA 的旧约定。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q3-1": {
+  "correctIndex": 0,
+  "stageNo": 3,
+  "optionCount": 4,
+  "explanation": "async/await 事件循环让单线程在等待网络 I/O 时挂起当前连接、出让 CPU 处理其他请求，高效调度海量并发 I/O。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q3-2": {
+  "correctIndex": 3,
+  "stageNo": 3,
+  "optionCount": 4,
+  "explanation": "超过 HTTP 超时阈值的长任务必须异步化：丢入 Celery/Redis 后台队列，立即返回 202 与 task_id，前端再查进度，避免网关与浏览器超时断开。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q3-3": {
+  "correctIndex": 0,
+  "stageNo": 3,
+  "optionCount": 4,
+  "explanation": "dependency_overrides 在测试期间把 Depends 依赖替换为虚拟 Stub（假数据库 Session、假鉴权），实现离线隔离测试，不侵入生产代码。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q4-1": {
+  "correctIndex": 1,
+  "stageNo": 4,
+  "optionCount": 4,
+  "explanation": "pgvector 让 PostgreSQL 在一个数据库内同时做 SQL 业务过滤与高维向量相似度检索，无需额外搭建独立向量数据库。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q4-2": {
+  "correctIndex": 2,
+  "stageNo": 4,
+  "optionCount": 4,
+  "explanation": "HNSW 通过多层图结构实现高效近似近邻搜索（ANN），是现代向量检索兼顾召回与 QPS 的行业首选。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q4-3": {
+  "correctIndex": 3,
+  "stageNo": 4,
+  "optionCount": 4,
+  "explanation": "直接拼接允许用户输入颠覆原始 SQL 逻辑（如 ' OR '1'='1），造成 SQL 注入；必须用 ORM 或参数化查询。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q5-1": {
+  "correctIndex": 0,
+  "stageNo": 5,
+  "optionCount": 4,
+  "explanation": "扩展名与请求头极易伪造（恶意脚本改名 .pdf），必须读取文件头 Magic Bytes 校验真实类型；随机重命名防的是覆盖与路径穿越，不防内容。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q5-2": {
+  "correctIndex": 3,
+  "stageNo": 5,
+  "optionCount": 4,
+  "explanation": "切分点落在核心概念中间会让向量检索丢失上下文；保留 Overlap 重叠覆盖边缘语义。重叠过大则增加存储与重复召回，并非越大越好。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q5-3": {
+  "correctIndex": 2,
+  "stageNo": 5,
+  "optionCount": 4,
+  "explanation": "必须在向量库查询层硬性注入 tenant_id 过滤；前端过滤挡不住 API 抓包，提示词更不是权限系统。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q6-1": {
+  "correctIndex": 3,
+  "stageNo": 6,
+  "optionCount": 4,
+  "explanation": "SSE 是单向持久流式连接，契合 LLM 逐 token 生成，呈现打字机效果并大幅降低首字延迟（TTFT）；加密与跨域都不是它的作用。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q6-2": {
+  "correctIndex": 1,
+  "stageNo": 6,
+  "optionCount": 4,
+  "explanation": "默认响应缓冲会把后端 SSE chunk 攒满一整块才推给前端，打字机效果变成长等待后一次性出现；关掉 proxy_buffering 才能逐块透传。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q6-3": {
+  "correctIndex": 2,
+  "stageNo": 6,
+  "optionCount": 4,
+  "explanation": "锁定 System Prompt 不变，只保留最近 N 轮，既维持连贯又不打爆上下文窗口；全量发送成本与超限都会失控。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q7-1": {
+  "correctIndex": 1,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "泄露的 Key 可能已被爬取盗用，改历史、加 .gitignore、转私有都撤不回；首要动作是立即作废旧 Key 并换新，再清理历史。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q7-2": {
+  "correctIndex": 2,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "Mock 隔绝对外部不确定服务与资金的依赖：不烧真实 token、不受外网抖动影响，专注验证自己的业务逻辑。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q7-3": {
+  "correctIndex": 3,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "SHA 标签让运行镜像与源码 Git 历史一一对应，方便定位版本并在生产故障时秒级回滚；与加密、体积无关。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q8-1": {
+  "correctIndex": 0,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "权限过滤必须在向量库检索层用 Filter 切断；把无权数据放进上下文再靠模型自觉，既可能被提示注入套出，也浪费 Top-K 与 token。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q8-2": {
+  "correctIndex": 1,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "BM25 靠词频精确匹配专有名词/型号，Dense Vector 靠向量距离理解同义词与语义；混合检索结合两者最稳。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q8-3": {
+  "correctIndex": 2,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "用精细小 Chunk 精确定位，再映射回完整父 Chunk 给 LLM 阅读，兼顾检索精度与上下文完整。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q9-1": {
+  "correctIndex": 0,
+  "stageNo": 9,
+  "optionCount": 4,
+  "explanation": "私有子网不绑公网 IP，从网络层断绝公网扫描直连数据库的可能，是云上安全基石；与速度、域名费用无关。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q9-2": {
+  "correctIndex": 1,
+  "stageNo": 9,
+  "optionCount": 4,
+  "explanation": "AI 按 token 计费，单次消耗差异巨大；必须引入 TPM（每分钟 token 上限）限制消费总量，QPS 只数次数不够。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "q9-3": {
+  "correctIndex": 3,
+  "stageNo": 9,
+  "optionCount": 4,
+  "explanation": "语义缓存用向量相似度判断近义问题并直接返回缓存；精确匹配要求文本字字相同。关键词重合是 BM25 式匹配，不是语义缓存。",
+  "feedbacks": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "ex-s0-1": {
+  "correctIndex": 3,
+  "stageNo": 0,
+  "optionCount": 4,
+  "explanation": "对。删除不可恢复，先解释再确认。",
+  "feedbacks": [
+   "思路接近，但仍要先确认目标路径到底是什么。",
+   "危险：路径写错就删掉整个项目甚至系统文件。",
+   "备份是兜底不是许可，路径错误仍会造成混乱。",
+   "对。删除不可恢复，先解释再确认。"
+  ]
+ },
+ "ex-s0-2": {
+  "correctIndex": 0,
+  "stageNo": 0,
+  "optionCount": 4,
+  "explanation": "对。多数是 PATH 未生效。",
+  "feedbacks": [
+   "对。多数是 PATH 未生效。",
+   "重装解决不了 PATH 问题，还浪费时间。",
+   "command not found 不是权限问题，sudo 无效。",
+   "掩盖问题，后续所有工具链都会继续报错。"
+  ]
+ },
+ "ex-s0-3": {
+  "correctIndex": 0,
+  "stageNo": 0,
+  "optionCount": 4,
+  "explanation": "对。改坏能一键回滚。",
+  "feedbacks": [
+   "对。改坏能一键回滚。",
+   "能救急，但无法精确回滚与对比差异。",
+   "没有存档就没有可靠回滚，撤销只对小改动有效。",
+   "需求清楚重要，但没有存档就没有回滚点。"
+  ]
+ },
+ "ex-s1-1": {
+  "correctIndex": 2,
+  "stageNo": 1,
+  "optionCount": 4,
+  "explanation": "对。先修布局与触控，再谈美观。",
+  "feedbacks": [
+   "配色解决不了可用性问题。",
+   "治标不治本，触控与布局问题还在。",
+   "对。先修布局与触控，再谈美观。",
+   "把问题推给用户，转化率会直接受损。"
+  ]
+ },
+ "ex-s1-2": {
+  "correctIndex": 0,
+  "stageNo": 1,
+  "optionCount": 4,
+  "explanation": "对。先看证据再改代码。",
+  "feedbacks": [
+   "对。先看证据再改代码。",
+   "偶尔有效，但学不到根因，下次还会卡。",
+   "可以排除，但不是第一现场，证据在控制台。",
+   "没定位就重写，问题可能原样回来。"
+  ]
+ },
+ "ex-s1-3": {
+  "correctIndex": 0,
+  "stageNo": 1,
+  "optionCount": 4,
+  "explanation": "对。先拿满基础分。",
+  "feedbacks": [
+   "对。先拿满基础分。",
+   "提交只是通知，页面基础差仍不收录。",
+   "基础没做好，外链也救不了收录。",
+   "关键词堆砌会被判定作弊，反而降权。"
+  ]
+ },
+ "ex-s2-1": {
+  "correctIndex": 0,
+  "stageNo": 2,
+  "optionCount": 4,
+  "explanation": "对。单一事实来源防不一致。",
+  "feedbacks": [
+   "对。单一事实来源防不一致。",
+   "同步代码本身就是新的不一致来源。",
+   "靠纪律不如靠结构，迟早有人忘改一处。",
+   "不一致问题会随功能增长爆发。"
+  ]
+ },
+ "ex-s2-2": {
+  "correctIndex": 3,
+  "stageNo": 2,
+  "optionCount": 4,
+  "explanation": "对。报错是在帮你拦 bug。",
+  "feedbacks": [
+   "等于关掉报警器，问题还在。",
+   "换汤不换药，仍是绕过而非修对。",
+   "护栏拆掉后同类错误会批量出现。",
+   "对。报错是在帮你拦 bug。"
+  ]
+ },
+ "ex-s2-3": {
+  "correctIndex": 3,
+  "stageNo": 2,
+  "optionCount": 4,
+  "explanation": "对。渲染量与数据量解耦。",
+  "feedbacks": [
+   "卡顿源于 DOM 数量，防抖解决不了。",
+   "问题在渲染方式，不在用户设备。",
+   "能缓解，但长列表体验被切碎，非首选。",
+   "对。渲染量与数据量解耦。"
+  ]
+ },
+ "ex-s3-1": {
+  "correctIndex": 3,
+  "stageNo": 3,
+  "optionCount": 4,
+  "explanation": "对。权限必须在服务端。",
+  "feedbacks": [
+   "抓包改参数即可绕过前端判断。",
+   "路径难猜不是鉴权，泄露后仍可越权。",
+   "藏入口不是权限，接口仍可直接调。",
+   "对。权限必须在服务端。"
+  ]
+ },
+ "ex-s3-2": {
+  "correctIndex": 2,
+  "stageNo": 3,
+  "optionCount": 4,
+  "explanation": "对。重复执行结果一致。",
+  "feedbacks": [
+   "人工兜底不可扩展，也挡不住自动重复。",
+   "回调重试是正常机制，幂等是你的责任。",
+   "对。重复执行结果一致。",
+   "锁防并发，不防先后两次重复到达。"
+  ]
+ },
+ "ex-s3-3": {
+  "correctIndex": 2,
+  "stageNo": 3,
+  "optionCount": 4,
+  "explanation": "对。外部接口以官方为准。",
+  "feedbacks": [
+   "参数错可能造成资损或数据污染。",
+   "模型之间会互相背书，仍不是官方依据。",
+   "对。外部接口以官方为准。",
+   "真金白银试错，沙箱就是为此存在的。"
+  ]
+ },
+ "ex-s4-1": {
+  "correctIndex": 2,
+  "stageNo": 4,
+  "optionCount": 4,
+  "explanation": "对。变更可回滚可审计。",
+  "feedbacks": [
+   "停机不等于安全，没有迁移仍不可回滚。",
+   "无回滚无审计，出事无法恢复。",
+   "对。变更可回滚可审计。",
+   "代码先引用不存在的字段会直接报错。"
+  ]
+ },
+ "ex-s4-2": {
+  "correctIndex": 2,
+  "stageNo": 4,
+  "optionCount": 4,
+  "explanation": "对。隔离在结构层。",
+  "feedbacks": [
+   "秘密已进上下文，提示词不是权限。",
+   "数据已到前端，抓包即可看到。",
+   "对。隔离在结构层。",
+   "能隔离但成本陡增，先修过滤逻辑。"
+  ]
+ },
+ "ex-s4-3": {
+  "correctIndex": 0,
+  "stageNo": 4,
+  "optionCount": 4,
+  "explanation": "对。恢复成功才叫备份。",
+  "feedbacks": [
+   "对。恢复成功才叫备份。",
+   "多份不可恢复的备份仍是不可恢复。",
+   "大小正常不代表能恢复出可用数据。",
+   "没恢复过的备份可能根本不可用。"
+  ]
+ },
+ "ex-s5-1": {
+  "correctIndex": 1,
+  "stageNo": 5,
+  "optionCount": 4,
+  "explanation": "对。先看检索到了什么。",
+  "feedbacks": [
+   "检索错了，模型再强也只能编。",
+   "对。先看检索到了什么。",
+   "上下文喂错时，提示词救不回来。",
+   "温度影响随机性，不解决答非所问。"
+  ]
+ },
+ "ex-s5-2": {
+  "correctIndex": 0,
+  "stageNo": 5,
+  "optionCount": 4,
+  "explanation": "对。删除要彻底可验证。",
+  "feedbacks": [
+   "对。删除要彻底可验证。",
+   "标记遗漏一处就会泄露，且合规不彻底。",
+   "窗口期内已删内容仍可被检索到。",
+   "向量还在，内容仍会被答出。"
+  ]
+ },
+ "ex-s5-3": {
+  "correctIndex": 0,
+  "stageNo": 5,
+  "optionCount": 4,
+  "explanation": "对。扫描件没有文本层。",
+  "feedbacks": [
+   "对。扫描件没有文本层。",
+   "图片不可检索，等于没入库。",
+   "乱码入库只会污染检索。",
+   "扫描件没有文本层，换库也解析不出。"
+  ]
+ },
+ "ex-s6-1": {
+  "correctIndex": 0,
+  "stageNo": 6,
+  "optionCount": 4,
+  "explanation": "对。先看证据定位。",
+  "feedbacks": [
+   "对。先看证据定位。",
+   "子页面 404 是服务端回退配置问题。",
+   "能绕开但牺牲深链接与 SEO，先定位。",
+   "没定位就回滚，下次还会踩。"
+  ]
+ },
+ "ex-s6-2": {
+  "correctIndex": 3,
+  "stageNo": 6,
+  "optionCount": 4,
+  "explanation": "对。能退能发现才敢发。",
+  "feedbacks": [
+   "通知是沟通，不解决出事怎么办。",
+   "本地通不代表线上数据与配置通。",
+   "时间选得好替代不了回滚能力。",
+   "对。能退能发现才敢发。"
+  ]
+ },
+ "ex-s6-3": {
+  "correctIndex": 2,
+  "stageNo": 6,
+  "optionCount": 4,
+  "explanation": "对。成本账要算全。",
+  "feedbacks": [
+   "省小钱丢可见性，出事更贵。",
+   "没定位成本结构，换机器没用。",
+   "对。成本账要算全。",
+   "免费额度有上限与锁定风险，先算账。"
+  ]
+ },
+ "ex-s7-1": {
+  "correctIndex": 3,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "对。范围外改动是失控前兆。",
+  "feedbacks": [
+   "无测试重构进主干，风险已落地。",
+   "理由合理不等于该和本次变更捆绑。",
+   "无关改动污染排查与回滚。",
+   "对。范围外改动是失控前兆。"
+  ]
+ },
+ "ex-s7-2": {
+  "correctIndex": 2,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "对。生产数据是红线。",
+  "feedbacks": [
+   "恢复有窗口与损失，预防优于恢复。",
+   "一次误操作就是数据事故。",
+   "对。生产数据是红线。",
+   "临时提权若无审批，等于没设防。"
+  ]
+ },
+ "ex-s7-3": {
+  "correctIndex": 1,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "对。门禁可信才有价值。",
+  "feedbacks": [
+   "flaky 会掩盖真问题并侵蚀信任。",
+   "对。门禁可信才有价值。",
+   "删测试换稳定，覆盖缺口被隐藏。",
+   "超时只是表象，根因未定位仍会复发。"
+  ]
+ },
+ "ex-s8-1": {
+  "correctIndex": 2,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。先止血定位，再谈优化。",
+  "feedbacks": [
+   "提醒挡不住脚本刷量与无限额漏洞。",
+   "没定位原因，换模型也可能继续被刷。",
+   "对。先止血定位，再谈优化。",
+   "止血但误伤正常用户，先定位再决策。"
+  ]
+ },
+ "ex-s8-2": {
+  "correctIndex": 1,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。隔离与可核对是上线前提。",
+  "feedbacks": [
+   "提示词不是权限系统，秘密已进上下文。",
+   "对。隔离与可核对是上线前提。",
+   "内容已进上下文，模型仍可能吐出。",
+   "内部也有密级，越权照样是事故。"
+  ]
+ },
+ "ex-s8-3": {
+  "correctIndex": 0,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。涉钱工具必须设闸。",
+  "feedbacks": [
+   "对。涉钱工具必须设闸。",
+   "接近了，但小额无上限频次仍可被刷。",
+   "事后追回成本高，事前设闸更稳。",
+   "无上限自主退款是资金风险，不是体验。"
+  ]
+ },
+ "ex-s9-1": {
+  "correctIndex": 1,
+  "stageNo": 9,
+  "optionCount": 4,
+  "explanation": "对。先定位成本再决策。",
+  "feedbacks": [
+   "成本结构没看清，扩容只会亏更多。",
+   "对。先定位成本再决策。",
+   "没算清结构就涨价，可能误伤增长。",
+   "可能是选项，但先算清哪部分在亏。"
+  ]
+ },
+ "ex-s9-2": {
+  "correctIndex": 0,
+  "stageNo": 9,
+  "optionCount": 4,
+  "explanation": "对。复杂度要换来真实收益。",
+  "feedbacks": [
+   "对。复杂度要换来真实收益。",
+   "没有拆分需求时，编排平台只是负担。",
+   "托管降低运维，但分布式复杂度仍在。",
+   "大厂的规模与人力不是你的约束条件。"
+  ]
+ },
+ "ex-s9-3": {
+  "correctIndex": 3,
+  "stageNo": 9,
+  "optionCount": 4,
+  "explanation": "对。演练过才算数。",
+  "feedbacks": [
+   "文档厚度不等于恢复能力。",
+   "存储规格不验证恢复流程是否跑通。",
+   "没演练的方案事故时大概率执行不了。",
+   "对。演练过才算数。"
+  ]
+ },
+ "ex-item-mig-sc-spec-guardrail-1": {
+  "correctIndex": 1,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "对。规格是合同，先定契约再执行。",
+  "feedbacks": [
+   "风险：它会自行脑补规则，返工与越权都难查。",
+   "对。规格是合同，先定契约再执行。",
+   "口头约定无验收标准，边界情况会被漏掉。",
+   "回滚是兜底，规格缺失的返工成本还在。"
+  ]
+ },
+ "ex-item-mig-sc-spec-guardrail-2": {
+  "correctIndex": 1,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "对。敏感操作设闸口。",
+  "feedbacks": [
+   "软删是好设计，但删除动作本身仍需确认。",
+   "对。敏感操作设闸口。",
+   "时间窗口不替代授权确认。",
+   "日志是事后追溯，删掉的数据回不来。"
+  ]
+ },
+ "ex-item-mig-sc-spec-guardrail-3": {
+  "correctIndex": 3,
+  "stageNo": 7,
+  "optionCount": 4,
+  "explanation": "对。范围外改动是失控前兆。",
+  "feedbacks": [
+   "说明不能替代范围控制。",
+   "审查滞后，问题已进主干。",
+   "无关改动会污染后续排查与回滚。",
+   "对。范围外改动是失控前兆。"
+  ]
+ },
+ "ex-item-mig-sc-agent-react-1": {
+  "correctIndex": 1,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。外发是敏感工具，必须设闸。",
+  "feedbacks": [
+   "真实系统不能无确认外发。",
+   "对。外发是敏感工具，必须设闸。",
+   "预览是好习惯，但仍需明确批准动作。",
+   "声明不替代授权，内容错误仍会外发。"
+  ]
+ },
+ "ex-item-mig-sc-agent-react-2": {
+  "correctIndex": 3,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。停止条件是受控 Agent 的标配。",
+  "feedbacks": [
+   "无上限循环会烧额度且可能越改越偏。",
+   "不定位卡点，重启大概率重演。",
+   "模型更强不解决无停止条件的问题。",
+   "对。停止条件是受控 Agent 的标配。"
+  ]
+ },
+ "ex-item-mig-sc-agent-react-3": {
+  "correctIndex": 3,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。参数校验在工具入口做。",
+  "feedbacks": [
+   "副作用可能已发生，回滚未必可行。",
+   "转义不等于类型与范围校验。",
+   "模型判断不可靠，校验要靠代码。",
+   "对。参数校验在工具入口做。"
+  ]
+ },
+ "ex-item-mig-sc-rag-isolation-1": {
+  "correctIndex": 2,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。没有权限的数据不进提示词。",
+  "feedbacks": [
+   "内容已返回，抓包即可看到。",
+   "跨租户参考本身就是越权。",
+   "对。没有权限的数据不进提示词。",
+   "秘密已进提示词，模型自觉不可靠。"
+  ]
+ },
+ "ex-item-mig-sc-rag-isolation-2": {
+  "correctIndex": 2,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。隔离与引用都靠它。",
+  "feedbacks": [
+   "时间有用，但归属才是隔离关键。",
+   "没有归属元数据，检索层无从过滤。",
+   "对。隔离与引用都靠它。",
+   "统计信息帮不了隔离与溯源。"
+  ]
+ },
+ "ex-item-mig-sc-rag-isolation-3": {
+  "correctIndex": 0,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。验收靠实测不靠声明。",
+  "feedbacks": [
+   "对。验收靠实测不靠声明。",
+   "代码写了不等于生效，必须实测。",
+   "承诺不是机制，注入即可绕过。",
+   "界面不展示不代表接口没返回。"
+  ]
+ },
+ "ex-item-mig-sc-state-machine-1": {
+  "correctIndex": 0,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。防重提交靠状态不靠自觉。",
+  "feedbacks": [
+   "对。防重提交靠状态不靠自觉。",
+   "双请求竞态会让界面与账单一起乱。",
+   "排队是产品选择，但默认应先防重。",
+   "只改样式挡不住键盘与重复触发。"
+  ]
+ },
+ "ex-item-mig-sc-state-machine-2": {
+  "correctIndex": 0,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。只停界面不停请求仍烧额度。",
+  "feedbacks": [
+   "对。只停界面不停请求仍烧额度。",
+   "用户已明确停止，继续生成仍计费。",
+   "刷新是逃逸手段，不是产品机制。",
+   "后台还在生成，费用与状态都不对。"
+  ]
+ },
+ "ex-item-mig-sc-state-machine-3": {
+  "correctIndex": 2,
+  "stageNo": 8,
+  "optionCount": 4,
+  "explanation": "对。限流要明确提示而非无限重试。",
+  "feedbacks": [
+   "用户被误导，数据状态不一致。",
+   "备用通道是策略，但界面仍要落状态。",
+   "对。限流要明确提示而非无限重试。",
+   "重试风暴会加重限流。"
+  ]
+ }
+}

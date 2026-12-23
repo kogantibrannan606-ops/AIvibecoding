@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f8;
+  --surface: #ffffff;
+  --surface2: #e3e9f5;
+  --text: #101a2e;
+  /* P1 可访问性：accent/coral/dim 加深至白字与浅底对比 ≥4.5:1（原 4.04/4.11/4.74 边缘） */
+  --dim: #4d5f82;
+  --border: #cdd7ea;
+  --accent: #4a7300;
+  --accent-soft: #e6f3c8;
+  --coral: #c23e22;
+  --on-accent: #ffffff;
+  --on-coral: #ffffff;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --surface: #131c2e;
+    --surface2: #1b2740;
+    --text: #e8edf7;
+    --dim: #a3b4d4;
+    --border: #2a3a5c;
+    --accent: #c6f24e;
+    --accent-soft: #2a3d16;
+    --coral: #ff7a59;
+    --on-accent: #16210a;
+    /* 深色 coral 底配白字仅 2.57:1，改深字 */
+    --on-coral: #2a0f08;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+}
+
+.font-display { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+.font-mono2 { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }

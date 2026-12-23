@@ -1,0 +1,8 @@
+{
+  "description": "《AI 编程全栈学习指南》：阶段 0–9 为主体骨架、AI 方法论贯穿、工具生态支撑，蓝图页系统图谱（知识地图）呈现四层定位；扩展篇为产品与一人公司（产品生产 19 步、出海经营十系统、六大能力域小图、我的经营工作台、模板与自动化、社会与商业通识八主题），辅助层百科速查与我的进度，学习弱项优先的「下一步建议」，进度与经营数据服务端保存。",
+  "entry": "client/dist/index.html",
+  "name": "AI编程知识与工具应用",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "aibian-cheng-zhi-shi-yu-gong-ju-ying-yong"
+}

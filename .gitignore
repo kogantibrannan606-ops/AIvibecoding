@@ -1,0 +1,17 @@
+node_modules/
+.bun-cache/
+client/dist/
+client/dist-cvm/
+server/dist/
+.space-build/
+.space-build-cvm/
+audits/
+app.db
+app.db-shm
+app.db-wal
+.env
+.env.*
+*.tsbuildinfo
+.tsbuildinfo*
+.space-build-cloudflare/
+blobs/
