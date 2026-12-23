@@ -114,6 +114,9 @@ const BizWorkspace = lazyView<{
 }>(() => import("./biz-workspace").then((m) => ({ default: m.BizWorkspace })), "经营工作台");
 const BizTemplatesAutomation = lazyView<{ anchor: string | null }>(
   () => import("./biz-automation").then((m) => ({ default: m.BizTemplatesAutomation })), "模板与自动化");
+// 全栈总页懒加载：五问框架 + 智答云示例产品的图形化总览，不打进首屏
+const FullstackView = lazyView<{ anchor: string | null }>(
+  () => import("./fullstack").then((m) => ({ default: m.FullstackView })), "全栈总页");
 
 // 懒组件自带加载/失败重试状态，Lazy 仅保留原有包裹写法
 function Lazy({ children }: { children: ReactNode; label?: string }) {
@@ -174,7 +177,7 @@ function LazyOnVisible({ children, label }: { children: ReactNode; label?: strin
 
 // 主体：《AI 编程全栈学习指南》——学习蓝图 + 阶段 0–9 为骨架，
 // AI 方法论贯穿，工具生态 / 产品与一人公司 / 百科排错为扩展篇。
-type View = "blueprint" | "stages" | "method" | "tools" | "product" | "encyclopedia" | "mine";
+type View = "blueprint" | "fullstack" | "stages" | "method" | "tools" | "product" | "encyclopedia" | "mine";
 type MarkField = "favorite" | "mastered" | "inList";
 interface Mark { favorite: boolean; mastered: boolean; inList: boolean }
 const EMPTY_MARK: Mark = { favorite: false, mastered: false, inList: false };
@@ -187,7 +190,7 @@ const LEVEL_STYLE: Record<Level, string> = {
 };
 
 const NAV: [View, string, string][] = [
-  ["blueprint", "学习蓝图", "蓝图"], ["stages", "阶段学习", "阶段"], ["method", "AI 方法论", "方法"],
+  ["blueprint", "学习蓝图", "蓝图"], ["fullstack", "全栈总页", "全栈"], ["stages", "阶段学习", "阶段"], ["method", "AI 方法论", "方法"],
   ["tools", "工具生态", "工具"], ["product", "产品与一人公司", "产品"],
   ["encyclopedia", "百科排错", "百科"], ["mine", "我的进度", "进度"],
 ];
@@ -198,7 +201,7 @@ interface Route {
   query: string; anchor: string | null; mineTab: string | null;
 }
 const VIEW_HASH: Record<View, string> = {
-  blueprint: "#/blueprint", stages: "#/stage/0", method: "#/method",
+  blueprint: "#/blueprint", fullstack: "#/fullstack", stages: "#/stage/0", method: "#/method",
   tools: "#/tools", product: "#/product", encyclopedia: "#/encyclopedia", mine: "#/mine",
 };
 function parseHash(hash: string): Route {
@@ -219,7 +222,7 @@ function parseHash(hash: string): Route {
   }
   if (head === "mine") return { ...base, view: "mine", mineTab: params.get("tab") };
   const viewMap: Record<string, View> = {
-    blueprint: "blueprint", method: "method", tools: "tools",
+    blueprint: "blueprint", fullstack: "fullstack", method: "method", tools: "tools",
     product: "product", encyclopedia: "encyclopedia",
   };
   const view = viewMap[head];
@@ -392,7 +395,9 @@ export function App() {
           ? `阶段 ${stage.no} ${stage.title} · AI 编程全栈学习指南`
           : view === "mine"
             ? "我的进度 · AI 编程全栈学习指南"
-            : "AI 编程全栈学习指南";
+            : view === "fullstack"
+              ? "全栈总页 · 五问看懂完整产品 · AI 编程全栈学习指南"
+              : "AI 编程全栈学习指南";
   }, [detailId, query, view, stageNo]);
 
   // 搜索输入同步到 hash（replace，不刷历史）；打开结果后后退可回到搜索。
@@ -688,6 +693,21 @@ export function App() {
       ...BIZ_SEARCH_ENTRIES.map((e) => ({ ...e, label: "出海经营" })),
       ...SOCIAL_SEARCH_ENTRIES.map((e) => ({ ...e, label: "社会通识" })),
       ...STRUCTURE_SEARCH_ENTRIES.map((e) => ({ ...e, label: "知识地图" })),
+      // 全栈总页搜索入口（锚点与 fullstack.tsx 章节 id 对应）
+      ...[
+        { id: "fs-overview", title: "全栈总页 · 五问框架（完整产品→五问→知识体系→五大模块）", hash: "#/fullstack",
+          text: "全栈总页 五问 一个完整的互联网产品 产品从哪里来 产品由什么构成 产品如何开发 产品如何上线 产品如何持续经营 AIvibecoding知识体系 智答云 AI知识库客服SaaS 全栈图形化" },
+        { id: "fs-arch-s", title: "全栈总页 · 产品全景架构图（前端/后端/数据库/AI 七层）", hash: "#/fullstack/fs-arch",
+          text: "全栈架构图 前端 后端 数据库 AI 接入层 Nginx FastAPI pgvector 多租户 架构分层 智答云" },
+        { id: "fs-chain-s", title: "全栈总页 · 一次请求链路（提问作答 / 文档入库）", hash: "#/fullstack/fs-chain",
+          text: "请求链路 提问作答 文档入库 向量检索 流式生成 SSE 鉴权配额 全链路" },
+        { id: "fs-data-s", title: "全栈总页 · 数据模型图（11 张核心表）", hash: "#/fullstack/fs-data",
+          text: "数据模型 ER图 users tenants documents chunks embeddings subscriptions orders usage_logs 表设计 租户隔离 幂等键" },
+        { id: "fs-deploy-s", title: "全栈总页 · 部署与运维拓扑", hash: "#/fullstack/fs-deploy",
+          text: "部署拓扑 CI CD Docker Nginx HTTPS 监控告警 备份回滚 dev staging prod 发布流程" },
+        { id: "fs-matrix-s", title: "全栈总页 · 知识映射矩阵与掌握度自检", hash: "#/fullstack/fs-matrix",
+          text: "知识映射矩阵 全栈自检 掌握度 阶段0-9 前端后端数据AI运维经营" },
+      ].map((e) => ({ ...e, label: "全栈总页" })),
     ];
     return entries
       .map((e) => ({ e, score: scoreTextMatch(e.text.toLowerCase(), e.title.toLowerCase(), terms) }))
@@ -979,6 +999,8 @@ export function App() {
             go={go} goStage={goStage} addMany={addManyToList}
             {...cardProps}
           />
+        ) : view === "fullstack" ? (
+          <FullstackView anchor={route.anchor} />
         ) : view === "stages" ? (
           <StagesView key={stageNo} stageNo={stageNo} setStageNo={goStage} go={go} {...cardProps} />
         ) : view === "method" ? (
@@ -1001,12 +1023,12 @@ export function App() {
       </main>
 
       <nav aria-label="移动主导航" className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)] pb-safe lg:hidden">
-        <div className="mx-auto grid w-[94%] grid-cols-7">
+        <div className="mx-auto grid w-[94%] grid-cols-8">
           {NAV.map(([v, label, short]) => (
             <button key={v} type="button" aria-label={label}
               aria-current={view === v && !searching ? "page" : undefined}
               onClick={() => go(v)}
-              className={`py-3 text-sm ${view === v && !searching ? "font-bold text-[var(--accent)]" : "text-[var(--dim)]"}`}>
+              className={`px-0 py-3 text-[13px] ${view === v && !searching ? "font-bold text-[var(--accent)]" : "text-[var(--dim)]"}`}>
               {short}
             </button>
           ))}
@@ -1225,6 +1247,11 @@ function Blueprint(props: CardProps & {
             className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 font-semibold">
             直达阶段 8 · AI 产品工程
           </button>
+          <button type="button" onClick={() => props.go("fullstack")}
+            aria-label="进入全栈总页：以智答云为例，五问看懂一个完整产品的前端后端数据库与部署运维"
+            className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-5 py-2.5 font-semibold">
+            全栈总页 · 五问看懂完整产品 →
+          </button>
         </div>
         <button type="button"
           onClick={() => { if (cont.item) props.onOpen(cont.item); else if (cont.hash) navigateContinue(cont.hash, { ...props, navigateHash }); }}
@@ -1293,7 +1320,7 @@ function Blueprint(props: CardProps & {
       <section aria-label="全景图" className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:p-6">
         <h3 className="font-display text-xl font-bold lg:text-2xl">全景图：一本指南的构成</h3>
         <FlowRow label="指南构成" steps={[
-          "学习蓝图", "阶段 0–9 学习路线", "AI 方法论（贯穿）",
+          "学习蓝图", "全栈总页（五问）", "阶段 0–9 学习路线", "AI 方法论（贯穿）",
           "工具生态与选型", "产品与一人公司", "百科模板排错", "我的进度",
         ]} />
         <p className="mt-3 max-w-4xl text-[15px] leading-7 text-[var(--dim)]">
